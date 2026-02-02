@@ -1,0 +1,54 @@
+Ejercicio 1 - Hechos y consultas simples
+
+¿Existe un vuelo directo de Bogotá a Medellín?.
+-vuelo(bogota,medellin). "true"
+
+¿Qué destinos se pueden alcanzar directamente desde Bogotá?.
+-vuelo(bogota,Y). "medellin, cartagena, pasto"
+
+
+¿Desde que destinos se puede alcanzar Medellin?
+-vuelo(X,meellin).  "bogota"
+
+
+¿Hay alguna forma de llegar directamente a cali?
+-vuelo(X,cali).  "false"
+
+
+Ejercicio 2 - Reglas basicas
+
+
+Determine si dos ciudades están conectadas mediante una escala.
+-conect(X,Y):-vuelo(X,Z),vuelo(Z,X),vuelo(X,Y).
+
+
+Ahora, verifica si existe una conexión de Bogotá a Barranquilla.
+-conect(bogota,barranquilla). "false"
+
+
+
+Encuentra todas las ciudades a las que se puede llegar desde Cali con una escala.
+escala(cali,X,Y):-vuelo(cali,X),vuelo(X,Y).  "bogota, medellin, Cartagena, pasto"
+
+Define una regla viaje que sea cierta si existe un vuelo directo o con una escala entre dos ciudades (no usar recursion).
+-viaje(X,Y):- vuelo(X,Y). 
+-viaje(medellin,cartgena).  "true"
+
+
+Ahora, verifica si existe un viaje posible de Bogotá a Pasto.
+-viaje(bogota,pasto).  "true" 
+
+
+Define una regla destinos que devuelva todos los destinos alcanzables directamente desde una ciudad.
+-destinos(X,Y):-vuelo(X,Z),vuelo(Z,X),vuelo(X,Y). 
+-destinos(bogota,Y).  "medellin, Cartagena, pasto"
+
+
+
+
+
+
+
+
+
+
